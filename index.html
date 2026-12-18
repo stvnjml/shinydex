@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171326">
+<link rel="manifest" href="manifest.json">
+<title>Shiny Dex</title>
+<style>
+:root{color-scheme:dark;--bg:#100e19;--panel:#1c1829;--gold:#e7bd58;--purple:#a98bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3ff;font:16px system-ui,sans-serif}
+header{padding:22px 16px;text-align:center;background:linear-gradient(130deg,#241a3d,#171326)}
+h1{margin:0;color:var(--gold);letter-spacing:1px}header p{margin:6px 0 0;color:#c9c1d9}
+main{max-width:900px;margin:auto;padding:16px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #49405e;background:var(--panel);color:white}
+.stats{padding:12px;border-radius:12px;background:var(--panel);margin-bottom:14px;color:#ded6ef}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid #342b48;border-radius:13px;padding:10px;text-align:center}
+.card img{width:100%;max-width:110px;aspect-ratio:1;object-fit:contain}
+.name{font-weight:700;text-transform:capitalize}.num{font-size:12px;color:#aaa0b9}
+label{display:flex;align-items:center;gap:5px;font-size:13px;margin-top:7px;text-align:left}
+input[type=checkbox]{width:auto;accent-color:var(--gold)}
+small{color:#aaa0b9}
+@media(max-width:420px){.tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>✨ SHINY DEX ✨</h1><p>Ton Pokédex personnel</p></header>
+<main>
+<div class="tools">
+<input id="search" placeholder="Rechercher un Pokémon…">
+<select id="generation"><option value="all">Toutes les générations</option>
+<option value="1">Génération 1</option><option value="2">Génération 2</option><option value="3">Génération 3</option><option value="4">Génération 4</option><option value="5">Génération 5</option><option value="6">Génération 6</option><option value="7">Génération 7</option><option value="8">Génération 8</option><option value="9">Génération 9</option></select>
+</div>
+<div class="stats" id="stats">Chargement du Pokédex…</div>
+<div id="list"></div>
+<p><small>La première ouverture nécessite Internet. Ta progression est enregistrée sur cet appareil.</small></p>
+</main>
+<script>
+const ends=[151,251,386,493,649,721,809,905,1025];
+const owned=JSON.parse(localStorage.getItem('shinyDexOwned')||'{}');
+let pokemon=[];
+function gen(n){return ends.findIndex(x=>n<=x)+1}
+function save(){localStorage.setItem('shinyDexOwned',JSON.stringify(owned));render()}
+function render(){
+ const q=document.querySelector('#search').value.toLowerCase(),g=document.querySelector('#generation').value;
+ const filtered=pokemon.filter(p=>(p.name.includes(q)||String(p.id).includes(q))&&(g==='all'||gen(p.id)===+g));
+ const normal=Object.values(owned).filter(x=>x.normal).length, shiny=Object.values(owned).filter(x=>x.shiny).length;
+ document.querySelector('#stats').textContent=`Pokémon affichés : ${filtered.length} · Normaux : ${normal} · Chromatiques : ${shiny}`;
+ document.querySelector('#list').innerHTML=filtered.map(p=>{const x=owned[p.id]||{};return `<article class="card"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png" alt="${p.name}"><div class="num">N° ${String(p.id).padStart(4,'0')}</div><div class="name">${p.name}</div><label><input type="checkbox" data-id="${p.id}" data-kind="normal" ${x.normal?'checked':''}> Possédé</label><label><input type="checkbox" data-id="${p.id}" data-kind="shiny" ${x.shiny?'checked':''}> Shiny</label></article>`}).join('');
+ document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',e=>{const id=e.target.dataset.id,k=e.target.dataset.kind;owned[id]=owned[id]||{};owned[id][k]=e.target.checked;save()}));
+}
+document.querySelector('#search').addEventListener('input',render);
+document.querySelector('#generation').addEventListener('change',render);
+fetch('https://pokeapi.co/api/v2/pokemon?limit=1025').then(r=>r.json()).then(d=>{pokemon=d.results.map((p,i)=>({id:i+1,name:p.name}));render()}).catch(()=>document.querySelector('#stats').textContent='Connexion nécessaire pour charger le Pokédex.');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
+</script>
+</body></html>
