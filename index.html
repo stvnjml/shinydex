@@ -54,7 +54,6 @@ document.querySelector('#search').addEventListener('input',render);
 document.querySelector('#generation').addEventListener('change',render);
 fetch('https://pokeapi.co/api/v2/pokemon?limit=1025').then(r=>r.json()).then(d=>{pokemon=d.results.map((p,i)=>({id:i+1,name:p.name}));chargerNomsFrancais();}).catch(()=>document.querySelector('#stats').textContent='Connexion nécessaire pour charger le Pokédex.');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
-</script>
 async functionchargerNomsFrancais() {
 console.log("Chargement des noms français");
  const reponses = await Promise.all(
@@ -68,4 +67,6 @@ console.log("Chargement des noms français");
  pokemon = reponses;
  render();
  }
+</script>
+
 </body></html>
