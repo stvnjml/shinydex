@@ -58,12 +58,12 @@ async function chargerNomsFrancais() {
 console.log("Chargement des noms français");
  const reponses = await Promise.all(
  pokemon.map(async p=> {
- const r = await fetch('https://pokeapi.co/api/v2/pokemon-species/${p.id}');
+ const r = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${p.id}`);
  const data = await r.json();
  const nom = data.names.find(n =>n.language.name ==='fr');
  return { ...p, name: nom ? nom.name : p.name };
  })
- ):
+ );
  pokemon = reponses;
  render();
  }
