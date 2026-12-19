@@ -61,7 +61,7 @@ console.log("Chargement des noms français");
  const r = await fetch('https://pokeapi.co/api/v2/pokemon-species/${p.id}');
  const data = await r.json();
  const nom = data.names.find(n =>n.language.name ==='fr');
- return ' ...p, name: nom? nom.name :p.name };
+ return { ...p, name: nom ? nom.name :p.name };
  })
  ):
  pokemon = reponses;
