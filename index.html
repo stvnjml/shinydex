@@ -56,6 +56,7 @@ fetch('https://pokeapi.co/api/v2/pokemon?limit=1025').then(r=>r.json()).then(d=>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
 </script>
 async functionchargerNomsFrancais() {
+console.log("Chargement des noms français");
  const reponses = await Promise.all(
  pokemon.map(async p=> {
  const r = await fetch('https://pokeapi.co/api/v2/pokemon-species/${p.id}');
