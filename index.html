@@ -63,7 +63,7 @@ console.log("Chargement des noms français");
  const nom = data.names.find(n =>n.language.name ==='fr');
  return { ...p, name: nom ? nom.name : p.name };
  })
- );
+ ):
  pokemon = reponses;
  render();
  }
