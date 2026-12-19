@@ -52,7 +52,19 @@ function render(){
 }
 document.querySelector('#search').addEventListener('input',render);
 document.querySelector('#generation').addEventListener('change',render);
-fetch('https://pokeapi.co/api/v2/pokemon?limit=1025').then(r=>r.json()).then(d=>{pokemon=d.results.map((p,i)=>({id:i+1,name:p.name}));render()}).catch(()=>document.querySelector('#stats').textContent='Connexion nécessaire pour charger le Pokédex.');
+fetch('https://pokeapi.co/api/v2/pokemon?limit=1025').then(r=>r.json()).then(d=>{pokemon=d.results.map((p,i)=>({id:i+1,name:p.name}));chargerNomsFrancais();}).catch(()=>document.querySelector('#stats').textContent='Connexion nécessaire pour charger le Pokédex.');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
 </script>
+async functionchargerNomsFrancais() {
+ const reponses = await Promise.all(
+ pokemon.map(async p=> {
+ const r = await fetch('https://pokeapi.co/api/v2/pokemon-species/${p.id}');
+ const data = await r.json();
+ const nom = data.names.find(n =>n.language.name ==='fr');
+ return ' ...p, name: nom? nom.name :p.name };
+ })
+ ):
+ pokemon = reponses;
+ render();
+ }
 </body></html>
