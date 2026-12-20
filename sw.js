@@ -1,36 +1,38 @@
-const CACHE="shiny-dex-v3";
+const CACHE="shiny-dex-v4";
+
 self.addEventListener("install",e=>{
-	e.waitUntil(
-	 caches.open(CACHE).then(c=>c.addAll([
-	 "./",
-	 "./index.html",
-	 "./manifest.json",
-	 "./icon-192.png",
-	 "./icon512.png"
-   ]))
+  e.waitUntil(
+    caches.open(CACHE).then(c=>c.addAll([
+      "./",
+      "./index.html",
+      "./manifest.json",
+      "./icon-192.png",
+      "./icon-512.png"
+    ]))
   );
   self.skipWaiting();
 });
+
 self.addEventListener("activate",e=>{
-	e.waitUntil(
-	 caches.keys().then(keys=>
-	  Promise.all(
-	   keys.filter(key=>key!
-==CACHE).map(key=>caches.delete(key))
-	  )
-	)
+  e.waitUntil(
+    caches.keys().then(keys=>
+      Promise.all(
+        keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))
+      )
+    )
   );
   self.clients.claim();
 });
+
 self.addEventListener("fetch",e=>{
-	if(e.request.method==="GET"){
-		e.respond.with(
-			
-fetch(e.request).catch(()=>caches.match(e.request
-))
-		);
-	}
+  if(e.request.method==="GET"){
+    e.respondWith(
+      fetch(e.request).catch(()=>caches.match(e.request))
+    );
+  }
 });
+	  
+	
 
 	  
 	
