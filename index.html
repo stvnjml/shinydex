@@ -37,8 +37,9 @@ small{color:#aaa0b9}
 <p><small>La première ouverture nécessite Internet. Ta progression est enregistrée sur cet appareil.</small></p>
 </main>
 <script>
-const ends=[151,251,386,493,649,721,809,905,1025];
-const owned=JSON.parse(localStorage.getItem('shinyDexOwned')||'{}');
+ const ends=[151,251,386,493,649,721,809,905,1025];
+ const formes = [];
+ const owned=JSON.parse(localStorage.getItem('shinyDexOwned')||'{}');
 let pokemon=[];
 function gen(n){return ends.findIndex(x=>n<=x)+1}
 function save(){localStorage.setItem('shinyDexOwned',JSON.stringify(owned));render()}
