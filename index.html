@@ -38,12 +38,55 @@ small{color:#aaa0b9}
 </main>
 <script>
  const ends=[151,251,386,493,649,721,809,905,1025];
- const formes = [{id:3,name:"Méga-Florizarre"},
-{id:6,name:"Méga-Dracaufeu X"},
-{id:6,name:"Méga-Dracaufeu Y"},
+const formes = [
+{id:3,name:"Méga-Florizarre",imageId:10033},
+{id:6,name:"Méga-Dracaufeu X",suffixe:"X"},
+{id:6,name:"Méga-Dracaufeu Y",suffixe:"Y"},
 {id:9,name:"Méga-Tortank"},
-{id:26,name:"Méga-Raichu X"},
-{id:26,name:"Méga-Raichu Y"},{id:36,name:"Méga-Mélodelfe"},
+{id:15,name:"Méga-Dardargnan"},
+{id:18,name:"Méga-Roucarnage"},
+{id:65,name:"Méga-Alakazam"},
+{id:80,name:"Méga-Flagadoss"},
+{id:94,name:"Méga-Ectoplasma"},
+{id:115,name:"Méga-Kangourex"},
+{id:127,name:"Méga-Scarabrute"},
+{id:130,name:"Méga-Léviator"},
+{id:142,name:"Méga-Ptéra"},
+{id:150,name:"Méga-Mewtwo X",suffixe:"X"},
+{id:150,name:"Méga-Mewtwo Y",suffixe:"Y"},
+{id:181,name:"Méga-Pharamp"},
+{id:208,name:"Méga-Steelix"},
+{id:212,name:"Méga-Cizayox"},
+{id:214,name:"Méga-Scarhino"},
+{id:229,name:"Méga-Démolosse"},
+{id:248,name:"Méga-Tyranocif"},
+{id:254,name:"Méga-Jungko"},
+{id:257,name:"Méga-Braségali"},
+{id:260,name:"Méga-Laggron"},
+{id:282,name:"Méga-Gardevoir"},
+{id:302,name:"Méga-Ténéfix"},
+{id:303,name:"Méga-Mysdibule"},
+{id:306,name:"Méga-Galeking"},
+{id:308,name:"Méga-Charmina"},
+{id:310,name:"Méga-Élecsprint"},
+{id:319,name:"Méga-Sharpedo"},
+{id:323,name:"Méga-Camérupt"},
+{id:334,name:"Méga-Altaria"},
+{id:354,name:"Méga-Branette"},
+{id:359,name:"Méga-Absol"},
+{id:362,name:"Méga-Oniglali"},
+{id:373,name:"Méga-Drattak"},
+{id:376,name:"Méga-Métalosse"},
+{id:380,name:"Méga-Latias"},
+{id:381,name:"Méga-Latios"},
+{id:384,name:"Méga-Rayquaza"},
+{id:428,name:"Méga-Lockpin"},
+{id:445,name:"Méga-Carchacrok"},
+{id:448,name:"Méga-Lucario"},
+{id:460,name:"Méga-Blizzaroi"},
+{id:475,name:"Méga-Gallame"},
+{id:719,name:"Méga-Diancie"},
+{id:36,name:"Méga-Mélodelfe"},
 {id:71,name:"Méga-Empiflor"},
 {id:121,name:"Méga-Staross"},
 {id:149,name:"Méga-Dracolosse"},
@@ -51,6 +94,46 @@ small{color:#aaa0b9}
 {id:160,name:"Méga-Aligatueur"},
 {id:227,name:"Méga-Airmure"},
 {id:478,name:"Méga-Momartik"},
+{id:500,name:"Méga-Roitiflam"},
+{id:530,name:"Méga-Minotaupe"},
+{id:545,name:"Méga-Brutapode"},
+{id:560,name:"Méga-Baggaïd"},
+{id:604,name:"Méga-Ohmassacre"},
+{id:609,name:"Méga-Lugulabre"},
+{id:652,name:"Méga-Blindépique"},
+{id:655,name:"Méga-Goupelin"},
+{id:658,name:"Méga-Amphinobi"},
+{id:668,name:"Méga-Némélios"},
+{id:670,name:"Méga-Floette"},
+{id:687,name:"Méga-Sepiatroce"},
+{id:689,name:"Méga-Golgopathe"},
+{id:691,name:"Méga-Kravarech"},
+{id:701,name:"Méga-Brutalibré"},
+{id:718,name:"Méga-Zygarde"},
+{id:780,name:"Méga-Draïeul"},
+{id:870,name:"Méga-Hexadron"},
+{id:26,name:"Méga-Raichu X",suffixe:"X"},
+{id:26,name:"Méga-Raichu Y",suffixe:"Y"},
+{id:358,name:"Méga-Éoko"},
+{id:359,name:"Méga-Absol Z",suffixe:"Z"},
+{id:398,name:"Méga-Étouraptor"},
+{id:445,name:"Méga-Carchacrok Z",suffixe:"Z"},
+{id:448,name:"Méga-Lucario Z",suffixe:"Z"},
+{id:485,name:"Méga-Heatran"},
+{id:491,name:"Méga-Darkrai"},
+{id:623,name:"Méga-Golemastoc"},
+{id:678,name:"Méga-Mistigrix"},
+{id:740,name:"Méga-Crabominable"},
+{id:768,name:"Méga-Sarmuraï"},
+{id:801,name:"Méga-Magearna"},
+{id:807,name:"Méga-Zeraora"},
+{id:952,name:"Méga-Scovilain"},
+{id:970,name:"Méga-Floréclat"},
+{id:978,name:"Méga-Nigirigon"},
+{id:998,name:"Méga-Glaivodo"},
+{id:383,name:"Primo-Groudon",prefixe:"P"},
+{id:382,name:"Primo-Kyogre",prefixe:"P"}
+{id:531,name:"Méga-Nanméouïe"},
 ];
  const owned=JSON.parse(localStorage.getItem('shinyDexOwned')||'{}');
 let pokemon=[];
@@ -73,10 +156,11 @@ function render(){
  const megas=formes.map(f=>{
   const suffixe=f.name.match(/ (X|Y|Z)$/);
   return {
-   id:idForme(f.id,suffixe?suffixe[1]:""),
+ id:f.prefixe ? f.prefixe+String(f.id).padStart(4,'0') : idForme(f.id,f.suffixe||""),
    baseId:f.id,
    name:f.name,
-   forme:true
+imageId:f.imageId,
+forme:true
   };
  });
 
@@ -96,7 +180,7 @@ function render(){
  document.querySelector('#list').innerHTML=filtered.map(p=>{
   const x=owned[p.id]||{};
   return `<article class="card">
-  <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.baseId}.png" alt="${p.name}">
+  <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.imageId||p.baseId}.png" alt="${p.name}">
   <div class="num">N° ${p.id}</div>
   <div class="name">${p.name}</div>
   <label><input type="checkbox" data-id="${p.id}" data-kind="normal" ${x.normal?'checked':''}> Possédé</label>
