@@ -38,18 +38,81 @@ small{color:#aaa0b9}
 </main>
 <script>
  const ends=[151,251,386,493,649,721,809,905,1025];
- const formes = [];
+ const formes = [{id:3,name:"Méga-Florizarre"},
+{id:6,name:"Méga-Dracaufeu X"},
+{id:6,name:"Méga-Dracaufeu Y"},
+{id:9,name:"Méga-Tortank"},
+{id:26,name:"Méga-Raichu X"},
+{id:26,name:"Méga-Raichu Y"},{id:36,name:"Méga-Mélodelfe"},
+{id:71,name:"Méga-Empiflor"},
+{id:121,name:"Méga-Staross"},
+{id:149,name:"Méga-Dracolosse"},
+{id:154,name:"Méga-Méganium"},
+{id:160,name:"Méga-Aligatueur"},
+{id:227,name:"Méga-Airmure"},
+{id:478,name:"Méga-Momartik"},
+];
  const owned=JSON.parse(localStorage.getItem('shinyDexOwned')||'{}');
 let pokemon=[];
 function gen(n){return ends.findIndex(x=>n<=x)+1}
 function save(){localStorage.setItem('shinyDexOwned',JSON.stringify(owned));render()}
+function idForme(id,suffixe=""){
+ return "M"+String(id).padStart(4,'0')+suffixe;
+}
 function render(){
- const q=document.querySelector('#search').value.toLowerCase(),g=document.querySelector('#generation').value;
- const filtered=pokemon.filter(p=>(p.name.toLowerCase().includes(q)||String(p.id).includes(q))&&(g==='all'||gen(p.id)===+g));
- const normal=Object.values(owned).filter(x=>x.normal).length, shiny=Object.values(owned).filter(x=>x.shiny).length;
- document.querySelector('#stats').textContent=`Pokémon affichés : ${filtered.length} · Normaux : ${normal} · Chromatiques : ${shiny}`;
- document.querySelector('#list').innerHTML=filtered.map(p=>{const x=owned[p.id]||{};return `<article class="card"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png" alt="${p.name}"><div class="num">N° ${String(p.id).padStart(4,'0')}</div><div class="name">${p.name}</div><label><input type="checkbox" data-id="${p.id}" data-kind="normal" ${x.normal?'checked':''}> Possédé</label><label><input type="checkbox" data-id="${p.id}" data-kind="shiny" ${x.shiny?'checked':''}> Shiny</label></article>`}).join('');
- document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',e=>{const id=e.target.dataset.id,k=e.target.dataset.kind;owned[id]=owned[id]||{};owned[id][k]=e.target.checked;save()}));
+ const q=document.querySelector('#search').value.toLowerCase();
+ const g=document.querySelector('#generation').value;
+
+ const normaux=pokemon.map(p=>({
+  id:String(p.id),
+  baseId:p.id,
+  name:p.name,
+  forme:false
+ }));
+
+ const megas=formes.map(f=>{
+  const suffixe=f.name.match(/ (X|Y|Z)$/);
+  return {
+   id:idForme(f.id,suffixe?suffixe[1]:""),
+   baseId:f.id,
+   name:f.name,
+   forme:true
+  };
+ });
+
+ const tous=[...normaux,...megas];
+
+ const filtered=tous.filter(p=>
+  (p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q))&&
+  (g==='all'||gen(p.baseId)===+g)
+ );
+
+ const normal=Object.values(owned).filter(x=>x.normal).length;
+ const shiny=Object.values(owned).filter(x=>x.shiny).length;
+
+ document.querySelector('#stats').textContent=
+ `Pokémon affichés : ${filtered.length} · Normaux : ${normal} · Chromatiques : ${shiny}`;
+
+ document.querySelector('#list').innerHTML=filtered.map(p=>{
+  const x=owned[p.id]||{};
+  return `<article class="card">
+  <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.baseId}.png" alt="${p.name}">
+  <div class="num">N° ${p.id}</div>
+  <div class="name">${p.name}</div>
+  <label><input type="checkbox" data-id="${p.id}" data-kind="normal" ${x.normal?'checked':''}> Possédé</label>
+  <label><input type="checkbox" data-id="${p.id}" data-kind="shiny" ${x.shiny?'checked':''}> Shiny</label>
+  </article>`;
+ }).join('');
+
+ document.querySelectorAll('input[type=checkbox]').forEach(el=>
+  el.addEventListener('change',e=>{
+   const id=e.target.dataset.id;
+   const k=e.target.dataset.kind;
+   owned[id]=owned[id]||{};
+   owned[id][k]=e.target.checked;
+   save();
+  })
+ );
 }
 document.querySelector('#search').addEventListener('input',render);
 document.querySelector('#generation').addEventListener('change',render);
