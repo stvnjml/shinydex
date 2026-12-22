@@ -97,8 +97,8 @@ const formes = [
 {id:103,name:"Noadkoko d'Alola",prefixe:"A",imagePerso:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10114.png"},
 {id:105,name:"Ossatueur d'Alola",prefixe:"A",imagePerso:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10115.png"},
 {id:3,name:"Méga-Florizarre",imageId:10033},
-{id:6,name:"Méga-Dracaufeu X",suffixe:"X",imageId:10034},
-{id:6,name:"Méga-Dracaufeu Y",suffixe:"Y",imageId:10035},
+{id:6,name:"Méga-Dracaufeu X",suffixe:"X",imageId:10034,imageShiny:"https://static.pkmn.com/pokedex/artwork/official/shiny/charizard-mega-x.webp"},
+{id:6,name:"Méga-Dracaufeu Y",suffixe:"Y",imageId:10035,imageShiny:"https://static.pkmn.com/pokedex/artwork/official/shiny/charizard-mega-y.webp"},
 {id:9,name:"Méga-Tortank",imageId:10036},
 {id:15,name:"Méga-Dardargnan"},
 {id:18,name:"Méga-Roucarnage"},
@@ -217,6 +217,7 @@ function render(){
    baseId:f.id,
 name:f.name,
    imagePerso:f.imagePerso,
+   imageShiny:f.imageShiny,
 imageFile:String(f.id).padStart(4,'0')+(f.prefixe==="P"?"-Primal":"-Mega")+(f.suffixe?"-"+f.suffixe:""),
 forme:true
   };
@@ -242,11 +243,11 @@ const imageNormale = p.imagePerso ||
 'https://raw.githubusercontent.com/HybridShivam/Pokemon/master/assets/images/'+
 (p.forme?p.imageFile+'.png':String(p.baseId).padStart(4,'0')+'.png');
 
-const imageShiny = p.imagePerso
+const imageShiny = p.imageShiny || (p.imagePerso
 ? p.imagePerso.replace('/official-artwork/','/official-artwork/shiny/')
 : (!p.forme
 ? 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/'+p.baseId+'.png'
-: imageNormale);
+: imageNormale));
 
 const image = x.shiny ? imageShiny : imageNormale;
 
