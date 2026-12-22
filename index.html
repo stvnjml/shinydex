@@ -237,8 +237,21 @@ forme:true
 
  document.querySelector('#list').innerHTML=filtered.map(p=>{
   const x=owned[p.id]||{};
-  return `<article class="card">
-<img loading="lazy" src="${p.imagePerso||'https://raw.githubusercontent.com/HybridShivam/Pokemon/master/assets/images/'+(p.forme?p.imageFile+'.png':String(p.baseId).padStart(4,'0')+'.png')}" alt="${p.name}">
+
+const imageNormale = p.imagePerso ||
+'https://raw.githubusercontent.com/HybridShivam/Pokemon/master/assets/images/'+
+(p.forme?p.imageFile+'.png':String(p.baseId).padStart(4,'0')+'.png');
+
+const imageShiny = p.imagePerso
+? p.imagePerso.replace('/official-artwork/','/official-artwork/shiny/')
+: (!p.forme
+? 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/'+p.baseId+'.png'
+: imageNormale);
+
+const image = x.shiny ? imageShiny : imageNormale;
+
+return `<article class="card">
+<img loading="lazy" src="${image}" alt="${p.name}">
   <div class="name">${p.name}</div>
   <label><input type="checkbox" data-id="${p.id}" data-kind="normal" ${x.normal?'checked':''}> Possédé</label>
   <label><input type="checkbox" data-id="${p.id}" data-kind="shiny" ${x.shiny?'checked':''}> Shiny</label>
