@@ -223,7 +223,11 @@ forme:true
   };
  });
 
- const tous=[...normaux,...megas];
+const tous=[...normaux,...megas].sort((a,b)=>
+  a.baseId-b.baseId ||
+  Number(a.forme)-Number(b.forme) ||
+  a.name.localeCompare(b.name,'fr')
+);
 
  const filtered=tous.filter(p=>
   (p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q))&&
