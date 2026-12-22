@@ -159,7 +159,7 @@ function render(){
  id:f.prefixe ? f.prefixe+String(f.id).padStart(4,'0') : idForme(f.id,f.suffixe||""),
    baseId:f.id,
 name:f.name,
-imageFile:String(f.id).padStart(4,'0')+"-Mega"+(f.suffixe?"-"+f.suffixe:"")+".png",
+imageFile:String(f.id).padStart(4,'0')+(f.name.includes("Primo")?"-Primal":"-Mega")+(f.suffixe?"-"+f.suffixe:""),
 forme:true
   };
  });
@@ -180,7 +180,7 @@ forme:true
  document.querySelector('#list').innerHTML=filtered.map(p=>{
   const x=owned[p.id]||{};
   return `<article class="card">
-<img loading="lazy" src="https://raw.githubusercontent.com/HybridShivam/Pokemon/master/assets/images/${p.forme?p.imageFile:String(p.baseId).padStart(4,'0')+'.png'}" alt="${p.name}">
+<img loading="lazy" src="https://raw.githubusercontent.com/HybridShivam/Pokemon/master/assets/images/${p.forme?p.imageFile+'.png':String(p.baseId).padStart(4,'0')+'.png'}" alt="${p.name}">
   <div class="name">${p.name}</div>
   <label><input type="checkbox" data-id="${p.id}" data-kind="normal" ${x.normal?'checked':''}> Possédé</label>
   <label><input type="checkbox" data-id="${p.id}" data-kind="shiny" ${x.shiny?'checked':''}> Shiny</label>
