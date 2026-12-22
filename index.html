@@ -257,7 +257,7 @@ const image = x.shiny ? imageShiny : imageNormale;
 
 return `<article class="card">
 <img loading="lazy" src="${image}" alt="${p.name}">
-<div class="num">N° ${p.id}</div>
+<div class="num">N° ${String(p.id).padStart(4,'0')}</div>
 <div class="name">${p.name}</div>
   <label><input type="checkbox" data-id="${p.id}" data-kind="normal" ${x.normal?'checked':''}> Possédé</label>
   <label><input type="checkbox" data-id="${p.id}" data-kind="shiny" ${x.shiny?'checked':''}> Shiny</label>
